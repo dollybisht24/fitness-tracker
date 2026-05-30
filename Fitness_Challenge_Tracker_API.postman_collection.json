@@ -1,0 +1,814 @@
+{
+  "info": {
+    "name": "Fitness Challenge Tracker API",
+    "description": "Complete API collection for Fitness Challenge Tracker",
+    "version": "1.0.0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"age\": 28,\n  \"fitnessGoal\": \"weight_loss\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/register",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "register"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\",\n  \"age\": 28,\n  \"fitnessGoal\": \"weight_loss\"\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/register",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "auth", "register"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"user\": {\n    \"id\": \"507f1f77bcf86cd799439011\",\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"age\": 28,\n    \"fitnessGoal\": \"weight_loss\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"john@example.com\",\n  \"password\": \"password123\"\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/login",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "auth", "login"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n  \"user\": {\n    \"id\": \"507f1f77bcf86cd799439011\",\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"age\": 28,\n    \"fitnessGoal\": \"weight_loss\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/auth/me",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "me"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:5000/api/auth/me",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "auth", "me"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"user\": {\n    \"id\": \"507f1f77bcf86cd799439011\",\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"age\": 28,\n    \"fitnessGoal\": \"weight_loss\"\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Challenges",
+      "item": [
+        {
+          "name": "Create Challenge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"30-Day Running Challenge\",\n  \"description\": \"Run 5km every day for 30 days to build endurance\",\n  \"duration\": 30,\n  \"difficulty\": \"intermediate\",\n  \"startDate\": \"2024-06-01\",\n  \"endDate\": \"2024-07-01\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/challenges",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challenges"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"30-Day Running Challenge\",\n  \"description\": \"Run 5km every day for 30 days to build endurance\",\n  \"duration\": 30,\n  \"difficulty\": \"intermediate\",\n  \"startDate\": \"2024-06-01\",\n  \"endDate\": \"2024-07-01\"\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/challenges",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "challenges"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"607f1f77bcf86cd799439012\",\n    \"title\": \"30-Day Running Challenge\",\n    \"description\": \"Run 5km every day for 30 days to build endurance\",\n    \"duration\": 30,\n    \"difficulty\": \"intermediate\",\n    \"startDate\": \"2024-06-01T00:00:00.000Z\",\n    \"endDate\": \"2024-07-01T00:00:00.000Z\",\n    \"createdBy\": \"507f1f77bcf86cd799439011\",\n    \"participants\": [],\n    \"status\": \"active\",\n    \"createdAt\": \"2024-05-27T10:30:00.000Z\",\n    \"updatedAt\": \"2024-05-27T10:30:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get All Challenges",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/challenges?difficulty=intermediate&sort=latest",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challenges"],
+              "query": [
+                {
+                  "key": "difficulty",
+                  "value": "intermediate",
+                  "disabled": false
+                },
+                {
+                  "key": "duration",
+                  "value": "30",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "latest",
+                  "disabled": false
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/challenges?difficulty=intermediate&sort=latest",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "challenges"],
+                  "query": [
+                    {
+                      "key": "difficulty",
+                      "value": "intermediate"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "latest"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"count\": 1,\n  \"data\": [\n    {\n      \"_id\": \"607f1f77bcf86cd799439012\",\n      \"title\": \"30-Day Running Challenge\",\n      \"description\": \"Run 5km every day for 30 days to build endurance\",\n      \"duration\": 30,\n      \"difficulty\": \"intermediate\",\n      \"startDate\": \"2024-06-01T00:00:00.000Z\",\n      \"endDate\": \"2024-07-01T00:00:00.000Z\",\n      \"createdBy\": {\n        \"_id\": \"507f1f77bcf86cd799439011\",\n        \"name\": \"John Doe\",\n        \"email\": \"john@example.com\"\n      },\n      \"participants\": [\"507f1f77bcf86cd799439013\"],\n      \"status\": \"active\",\n      \"createdAt\": \"2024-05-27T10:30:00.000Z\",\n      \"updatedAt\": \"2024-05-27T10:30:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Single Challenge",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/challenges/607f1f77bcf86cd799439012",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challenges", "607f1f77bcf86cd799439012"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/challenges/607f1f77bcf86cd799439012",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "challenges", "607f1f77bcf86cd799439012"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"607f1f77bcf86cd799439012\",\n    \"title\": \"30-Day Running Challenge\",\n    \"description\": \"Run 5km every day for 30 days to build endurance\",\n    \"duration\": 30,\n    \"difficulty\": \"intermediate\",\n    \"startDate\": \"2024-06-01T00:00:00.000Z\",\n    \"endDate\": \"2024-07-01T00:00:00.000Z\",\n    \"createdBy\": {\n      \"_id\": \"507f1f77bcf86cd799439011\",\n      \"name\": \"John Doe\",\n      \"email\": \"john@example.com\"\n    },\n    \"participants\": [{\"_id\": \"507f1f77bcf86cd799439013\", \"name\": \"Jane Smith\", \"email\": \"jane@example.com\"}],\n    \"status\": \"active\",\n    \"createdAt\": \"2024-05-27T10:30:00.000Z\",\n    \"updatedAt\": \"2024-05-27T10:30:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Challenge",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated 30-Day Running Challenge\",\n  \"description\": \"Run 5km every day for 30 days with warm-ups\",\n  \"status\": \"active\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/challenges/607f1f77bcf86cd799439012",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challenges", "607f1f77bcf86cd799439012"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"Updated 30-Day Running Challenge\",\n  \"description\": \"Run 5km every day for 30 days with warm-ups\",\n  \"status\": \"active\"\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/challenges/607f1f77bcf86cd799439012",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "challenges", "607f1f77bcf86cd799439012"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"607f1f77bcf86cd799439012\",\n    \"title\": \"Updated 30-Day Running Challenge\",\n    \"description\": \"Run 5km every day for 30 days with warm-ups\",\n    \"duration\": 30,\n    \"difficulty\": \"intermediate\",\n    \"startDate\": \"2024-06-01T00:00:00.000Z\",\n    \"endDate\": \"2024-07-01T00:00:00.000Z\",\n    \"createdBy\": \"507f1f77bcf86cd799439011\",\n    \"participants\": [\"507f1f77bcf86cd799439013\"],\n    \"status\": \"active\",\n    \"createdAt\": \"2024-05-27T10:30:00.000Z\",\n    \"updatedAt\": \"2024-05-27T10:35:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Challenge",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/challenges/607f1f77bcf86cd799439012",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challenges", "607f1f77bcf86cd799439012"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:5000/api/challenges/607f1f77bcf86cd799439012",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "challenges", "607f1f77bcf86cd799439012"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Challenge deleted successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Join Challenge",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/challenges/607f1f77bcf86cd799439012/join",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "challenges", "607f1f77bcf86cd799439012", "join"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:5000/api/challenges/607f1f77bcf86cd799439012/join",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "challenges", "607f1f77bcf86cd799439012", "join"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Successfully joined the challenge\",\n  \"data\": {\n    \"_id\": \"607f1f77bcf86cd799439012\",\n    \"title\": \"30-Day Running Challenge\",\n    \"participants\": [\"507f1f77bcf86cd799439013\", \"507f1f77bcf86cd799439014\"]\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Progress",
+      "item": [
+        {
+          "name": "Add Progress",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"challengeId\": \"607f1f77bcf86cd799439012\",\n  \"completedDays\": 5,\n  \"caloriesBurned\": 2500,\n  \"status\": \"in_progress\",\n  \"notes\": \"Great progress! Feeling energized\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/progress",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "progress"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"challengeId\": \"607f1f77bcf86cd799439012\",\n  \"completedDays\": 5,\n  \"caloriesBurned\": 2500,\n  \"status\": \"in_progress\",\n  \"notes\": \"Great progress! Feeling energized\"\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/progress",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "progress"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"707f1f77bcf86cd799439020\",\n    \"user\": {\n      \"_id\": \"507f1f77bcf86cd799439011\",\n      \"name\": \"John Doe\",\n      \"email\": \"john@example.com\"\n    },\n    \"challenge\": {\n      \"_id\": \"607f1f77bcf86cd799439012\",\n      \"title\": \"30-Day Running Challenge\"\n    },\n    \"completedDays\": 5,\n    \"caloriesBurned\": 2500,\n    \"status\": \"in_progress\",\n    \"notes\": \"Great progress! Feeling energized\",\n    \"lastUpdated\": \"2024-05-27T10:35:00.000Z\",\n    \"createdAt\": \"2024-05-27T10:35:00.000Z\",\n    \"updatedAt\": \"2024-05-27T10:35:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get User Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/progress?sort=highest_calories",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "progress"],
+              "query": [
+                {
+                  "key": "sort",
+                  "value": "highest_calories",
+                  "disabled": false
+                },
+                {
+                  "key": "challengeId",
+                  "value": "607f1f77bcf86cd799439012",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:5000/api/progress?sort=highest_calories",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "progress"],
+                  "query": [
+                    {
+                      "key": "sort",
+                      "value": "highest_calories"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"count\": 2,\n  \"data\": [\n    {\n      \"_id\": \"707f1f77bcf86cd799439020\",\n      \"user\": {\n        \"_id\": \"507f1f77bcf86cd799439011\",\n        \"name\": \"John Doe\",\n        \"email\": \"john@example.com\"\n      },\n      \"challenge\": {\n        \"_id\": \"607f1f77bcf86cd799439012\",\n        \"title\": \"30-Day Running Challenge\",\n        \"difficulty\": \"intermediate\"\n      },\n      \"completedDays\": 5,\n      \"caloriesBurned\": 2500,\n      \"status\": \"in_progress\",\n      \"notes\": \"Great progress! Feeling energized\",\n      \"lastUpdated\": \"2024-05-27T10:35:00.000Z\",\n      \"createdAt\": \"2024-05-27T10:35:00.000Z\",\n      \"updatedAt\": \"2024-05-27T10:35:00.000Z\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Progress",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"completedDays\": 10,\n  \"caloriesBurned\": 5000,\n  \"notes\": \"Halfway through!\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/progress/707f1f77bcf86cd799439020",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "progress", "707f1f77bcf86cd799439020"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"completedDays\": 10,\n  \"caloriesBurned\": 5000,\n  \"notes\": \"Halfway through!\"\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:5000/api/progress/707f1f77bcf86cd799439020",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "progress", "707f1f77bcf86cd799439020"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"707f1f77bcf86cd799439020\",\n    \"user\": {\n      \"_id\": \"507f1f77bcf86cd799439011\",\n      \"name\": \"John Doe\",\n      \"email\": \"john@example.com\"\n    },\n    \"challenge\": {\n      \"_id\": \"607f1f77bcf86cd799439012\",\n      \"title\": \"30-Day Running Challenge\"\n    },\n    \"completedDays\": 10,\n    \"caloriesBurned\": 5000,\n    \"status\": \"in_progress\",\n    \"notes\": \"Halfway through!\",\n    \"lastUpdated\": \"2024-05-27T11:00:00.000Z\",\n    \"createdAt\": \"2024-05-27T10:35:00.000Z\",\n    \"updatedAt\": \"2024-05-27T11:00:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Single Progress",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/progress/707f1f77bcf86cd799439020",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "progress", "707f1f77bcf86cd799439020"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:5000/api/progress/707f1f77bcf86cd799439020",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "progress", "707f1f77bcf86cd799439020"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"707f1f77bcf86cd799439020\",\n    \"user\": {\n      \"_id\": \"507f1f77bcf86cd799439011\",\n      \"name\": \"John Doe\",\n      \"age\": 28,\n      \"email\": \"john@example.com\",\n      \"fitnessGoal\": \"weight_loss\"\n    },\n    \"challenge\": {\n      \"_id\": \"607f1f77bcf86cd799439012\",\n      \"title\": \"30-Day Running Challenge\",\n      \"difficulty\": \"intermediate\"\n    },\n    \"completedDays\": 10,\n    \"caloriesBurned\": 5000,\n    \"status\": \"in_progress\",\n    \"notes\": \"Halfway through!\",\n    \"lastUpdated\": \"2024-05-27T11:00:00.000Z\",\n    \"createdAt\": \"2024-05-27T10:35:00.000Z\",\n    \"updatedAt\": \"2024-05-27T11:00:00.000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Progress",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5000/api/progress/707f1f77bcf86cd799439020",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "progress", "707f1f77bcf86cd799439020"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text"
+                  }
+                ],
+                "url": {
+                  "raw": "http://localhost:5000/api/progress/707f1f77bcf86cd799439020",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "progress", "707f1f77bcf86cd799439020"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"message\": \"Progress record deleted successfully\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Challenge Statistics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/progress/challenge/607f1f77bcf86cd799439012/stats",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "progress", "challenge", "607f1f77bcf86cd799439012", "stats"]
+            }
+          },
+          "response": [
+            {
+              "name": "Success Response",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:5000/api/progress/challenge/607f1f77bcf86cd799439012/stats",
+                  "protocol": "http",
+                  "host": ["localhost"],
+                  "port": "5000",
+                  "path": ["api", "progress", "challenge", "607f1f77bcf86cd799439012", "stats"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [],
+              "body": "{\n  \"success\": true,\n  \"data\": {\n    \"_id\": \"607f1f77bcf86cd799439012\",\n    \"totalParticipants\": 5,\n    \"totalCaloriesBurned\": 12500,\n    \"avgCompletedDays\": 8,\n    \"avgCaloriesBurned\": 2500\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "id": "token",
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "id": "baseUrl",
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    }
+  ]
+}
